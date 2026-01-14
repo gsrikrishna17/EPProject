@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+<h:head>
+    <title>Registered Events</title>
+    <style>
+        /* Add your CSS styles here */
+    </style>
+</h:head>
+<h:body>
+    <div class="header">
+        <div class="logo">
+            <h:graphicImage value="/images/logo.jpeg" alt="Logo" />
+        </div>
+        <div class="title">
+            <h1>Student Portal</h1>
+        </div>
+        <div class="user-info">
+            <h3>Welcome, #{studentbean.name} (Student)</h3>
+            <h:graphicImage value="/images/student.jpg" alt="Student Image" styleClass="circular-image" />
+        </div>
+    </div>
+    <div class="container">
+        <div class="sidebar">
+            <ul>
+                <li><a href="studentprofile.jsp"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="studentprofileupdate.jsp"><i class="fas fa-user-edit"></i> Update Profile</a></li>
+                <li><a href="registerevent.jsf"><i class="fas fa-calendar-check"></i> Register To Events</a></li>
+                <li><a href="studentlogout.jsp"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <h3 align="center">Registered Events</h3>
+            <div class="center">
+                <ui:repeat value="#{studentbean.registeredEvents}" var="ev">
+                    <div class="event-box">
+                        <h:graphicImage value="/ImageServlet?id=#{ev.id}" alt="Event Image" styleClass="event-image" />
+                        <div class="event-details">
+                            <h3>#{ev.name}</h3>
+                            <p><strong>Venue:</strong> #{ev.venu}</p>
+                            <p><strong>Start Date:</strong> <h:outputText value="#{ev.startDate}">
+                                <f:convertDateTime pattern="dd-MM-yyyy HH:mm" timeZone="GMT+5:30" />
+                            </h:outputText></p>
+                            <p><strong>End Date:</strong> <h:outputText value="#{ev.endDate}">
+                                <f:convertDateTime pattern="dd-MM-yyyy HH:mm" timeZone="GMT+5:30" />
+                            </h:outputText></p>
+                            <p><strong>Description:</strong> #{ev.description}</p>
+                        </div>
+                    </div>
+                </ui:repeat>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>© 2024 Event Management System. All rights reserved.</p>
+    </div>
+</h:body>
+</html>

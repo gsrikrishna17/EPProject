@@ -1,0 +1,115 @@
+@charset "ISO-8859-1";
+
+/* Reset some default styles */
+body, h1, h2, h3, p, ul {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Ensure padding and border are included in the element's total width and height */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5; 
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header {
+    background-color: #004080; 
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header .logo img {
+    height: 50px;
+}
+
+.header .title h1 {
+    font-size: 28px; /* Increased font size for better visibility */
+    font-weight: bold;
+}
+
+.header .user-info {
+    display: flex;
+    align-items: center;
+}
+
+.header .user-info h3 {
+    font-size: 18px;
+    margin-right: 20px;
+}
+
+.header .user-info .circular-image {
+    border-radius: 50%;
+    width: 50px; /* Adjusted size for better visibility */
+    height: 50px; /* Adjusted size for better visibility */
+    object-fit: cover;
+    border: 2px solid #fff; /* Added border for better distinction */
+}
+
+.container {
+    display: flex;
+    margin-top: 20px;
+    flex: 1;
+}
+
+.sidebar {
+    width: 200px; /* Adjusted width for better content fitting */
+    background-color: #004080;
+    color: #fff;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar ul {
+    list-style: none;
+    flex-grow: 1; 
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px;
+    display: block;
+    border-radius: 5px; /* Added border radius for smoother edges */
+    transition: background-color 0.3s ease; /* Added transition for smooth hover effect */
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a:focus,
+.sidebar ul li a:active {
+    background-color: #002d5a; /* Darker blue */
+    color: #fff;
+    text-decoration: none; /* Remove underline */
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 5px; /* Added border radius for smoother edges */
+}
+
+/* Footer styling */
+.footer {
+    background-color: #004080; 
+    color: #fff;
+    text-align: center;
+    padding: 15px 20px;
+    margin-top: 20px; /* Space between footer and body */
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}

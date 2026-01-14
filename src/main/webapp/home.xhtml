@@ -1,0 +1,144 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head>
+    <title>Event Management System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .center {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h3 {
+            color: #4a4a4a;
+            font-size: 36px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .image-container {
+            display: inline-block;
+            margin: 20px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .round-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container:hover .round-image {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-container b {
+            display: block;
+            margin-top: 15px;
+            font-size: 18px;
+            color: #4a4a4a;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .image-container:hover b {
+            color: #667eea;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInFromTop {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .center {
+                padding: 30px;
+            }
+
+            h3 {
+                font-size: 28px;
+            }
+
+            .round-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .image-container {
+                margin: 15px;
+            }
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="center">
+        <h3>Event Management System</h3>
+        
+        <h:form>
+            <div class="image-container">
+                <a href="adminlogin.jsf">
+                    <img src="images/admin.jpg" class="round-image" alt="Admin Icon" />
+                    <b>Admin</b>
+                </a>
+            </div>
+            
+            <div class="image-container">
+                <a href="facultylogin.jsf">
+                    <img src="images/faculty.jpg" class="round-image" alt="Faculty Icon" />
+                    <b>Faculty</b>
+                </a>
+            </div>
+            
+            <div class="image-container">
+                <a href="studentlogin.jsf">
+                    <img src="images/student.jpg" class="round-image" alt="Student Icon" />
+                    <b>Student</b>
+                </a>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

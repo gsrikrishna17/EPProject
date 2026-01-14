@@ -1,0 +1,357 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+<h:head>
+    <title>View All Events</title>
+             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    
+    <style>
+        /* Reset some default styles */
+        body, h1, h2, h3, p, ul {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Ensure padding and border are included in the element's total width and height */
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #004080;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header .logo img {
+            height: 50px;
+        }
+
+        .header .title h1 {
+            font-size: 28px; /* Increased font size for better visibility */
+            font-weight: bold;
+        }
+
+        .header .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .header .user-info h3 {
+            font-size: 18px;
+            margin-right: 20px;
+        }
+
+        .header .user-info .circular-image {
+            border-radius: 50%;
+            width: 50px; /* Adjusted size for better visibility */
+            height: 50px; /* Adjusted size for better visibility */
+            object-fit: cover;
+            border: 2px solid #fff; /* Added border for better distinction */
+        }
+
+        .container {
+            display: flex;
+            margin-top: 20px;
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 200px; /* Adjusted width for better content fitting */
+            background-color: #004080;
+            color: #fff;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px;
+            display: block;
+            border-radius: 5px; /* Added border radius for smoother edges */
+            transition: background-color 0.3s ease; /* Added transition for smooth hover effect */
+        }
+
+        .sidebar ul li a:hover,
+        .sidebar ul li a:focus,
+        .sidebar ul li a:active {
+            background-color: #002d5a; /* Darker blue */
+            color: #fff;
+            text-decoration: none; /* Remove underline */
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px; /* Added border radius for smoother edges */
+        }
+
+        .main-content .form-container {
+            max-width: 1000px; /* Increased max-width for larger table */
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-content .form-container h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        .main-content .form-container .form-group {
+            margin-bottom: 15px;
+        }
+
+        .main-content .form-container .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .main-content .form-container .form-group input,
+        .main-content .form-container .form-group select,
+        .main-content .form-container .form-group .radio-group {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .main-content .form-container .form-group .radio-group {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .main-content .form-container .form-group .radio-group label {
+            margin-right: 10px;
+        }
+
+        .main-content .form-container .form-group .radio-group input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        .main-content .form-container .form-group .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .main-content .form-container .form-group .form-submit {
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-content .form-container .form-group .form-submit input {
+            padding: 10px 20px;
+            background-color: #28a745; /* Green color for the button */
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .main-content .form-container .form-group .form-submit input:hover {
+            background-color: #218838; /* Darker green on hover */
+        }
+
+        .main-content .form-container .table {
+            width: 100%; /* Set width to 100% for full-width table */
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        .main-content .form-container .table th,
+        .main-content .form-container .table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .main-content .form-container .table th {
+            background-color: #004080;
+            color: #fff;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+
+        .main-content .form-container .table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .main-content .form-container .table tr:hover {
+            background-color: #ddd;
+        }
+
+        .main-content .form-container .table .button {
+            background-color: #dc3545; /* Bootstrap danger color */
+            color: #fff;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .main-content .form-container .table .button:hover {
+            background-color: #c82333; /* Darker danger color */
+        }
+
+        .main-content .form-container .event-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%; /* Circular style */
+            margin-left: 15px; /* Space between image and text */
+        }
+
+        /* Footer styling */
+        .footer {
+            background-color: #004080;
+            color: #fff;
+            text-align: center;
+            padding: 15px 20px;
+            margin-top: 20px;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .sidebar ul li a i {
+            margin-right: 10px;
+            width: 20px; /* Fixed width for icons */
+        }
+    </style>
+</h:head>
+
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="Logo"/>
+        </div>
+        <div class="title">
+            <h1>Faculty Portal</h1>
+        </div>
+        <div class="user-info">
+            <h3>Welcome,kiran(Faculty)</h3>
+            <img src="images/faculty.jpg" alt="Faculty Image" class="circular-image"/>
+        </div>
+    </div>
+    <div class="container">
+        <div class="sidebar">
+            <ul>
+                   <li><a href="facultyprofile.jsp"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="facultyprofileupdate.jsp"><i class="fas fa-user-edit"></i> Update Profile</a></li>
+                <li><a href="facultyviewallstudents.jsf"><i class="fas fa-users"></i> View All Students</a></li>
+                <li><a href="addevent.jsf"><i class="fas fa-calendar-plus"></i> Add Event</a></li>
+                <li><a href="viewallevents.jsf"><i class="fas fa-calendar-alt"></i> View All Events</a></li>
+                <li><a href="facultylogout.jsp"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="form-container">
+                <h3>View All Events</h3>
+                <h:dataTable value="#{eventbean.event}" var="ev" styleClass="table">
+            <h:column>
+                <f:facet name="header">
+                    <h:outputText value="ID"/>
+                </f:facet>
+                <h:outputText value="#{ev.id}"/>
+            </h:column>
+            <h:column>
+                <f:facet name="header">
+                    <h:outputText value="Name"/>
+                </f:facet>
+                <h:outputText value="#{ev.name}"/>
+            </h:column>
+            <h:column>
+                <f:facet name="header">
+                    <h:outputText value="Venue"/>
+                </f:facet>
+                <h:outputText value="#{ev.venu}"/>
+            </h:column>
+            <h:column>
+                <f:facet name="header">
+                    <h:outputText value="Start Date"/>
+                </f:facet>
+                <h:outputText value="#{ev.startDate}"/>
+            </h:column>
+            <h:column>
+                <f:facet name="header">
+                    <h:outputText value="End Date"/>
+                </f:facet>
+                <h:outputText value="#{ev.endDate}"/>
+            </h:column>
+            <h:column>
+                <f:facet name="header">
+                    <h:outputText value="Deadline"/>
+                </f:facet>
+                <h:outputText value="#{ev.registrationDeadline}"/>
+            </h:column>
+            <h:column>
+                <f:facet name="header">
+                    <h:outputText value="Description"/>
+                </f:facet>
+                <h:outputText value="#{ev.description}"/>
+            </h:column>
+             <h:column>
+                <f:facet name="header">
+                    <h:outputText value="Image"/>
+                </f:facet>
+                <h:graphicImage value="/ImageServlet?id=#{ev.id}" alt="Event Image" styleClass="event-image"/>
+            </h:column>
+            
+            <h:column>
+            <f:facet name="header">
+            <h:outputText value="Amount" />
+            
+            </f:facet>
+            <h:outputText value="#{ev.payment}" />
+           
+            
+            </h:column>
+            <h:column>
+                <f:facet name="header">
+                    <h:outputText value="Action"/>
+                </f:facet>
+                <h:form>
+                    <h:commandButton action="#{eventbean.deleteevent(ev.id)}" value="Delete" styleClass="button"/>
+                </h:form>
+            </h:column>
+        </h:dataTable>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>© 2024 Event Management System. All rights reserved.</p>
+    </div>
+</body>
+</html>

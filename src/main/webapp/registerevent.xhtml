@@ -1,0 +1,290 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+<h:head>
+    <title>Register To Events</title>
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    
+    
+    <style>
+        body, h1, h2, h3, p, ul {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #004080;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header .logo img {
+            height: 50px;
+        }
+
+        .header .title h1 {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .header .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .header .user-info h3 {
+            font-size: 18px;
+            margin-right: 20px;
+        }
+
+        .header .user-info .circular-image {
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border: 2px solid #fff;
+        }
+
+        .container {
+            display: flex;
+            margin-top: 20px;
+            flex: 1;
+            margin-bottom: 69px;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #004080;
+            color: #fff;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px;
+            display: block;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .sidebar ul li a:hover,
+        .sidebar ul li a:focus,
+        .sidebar ul li a:active {
+            background-color: #002d5a;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+
+        .center {
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .event-box {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            width: 450px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .event-box:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 5px;
+            margin-right: 20px;
+        }
+
+        .event-details {
+            flex: 1;
+        }
+
+        .event-details h3 {
+            margin: 0;
+            font-size: 1.2em;
+        }
+
+        .event-details p {
+            margin: 5px 0;
+        }
+
+        .pay-button {
+            background-color: #004080;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .pay-button:hover {
+            background-color: #002d5a;
+        }
+
+        .footer {
+            background-color: #004080;
+            color: #fff;
+            text-align: center;
+            padding: 15px 20px;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        .sidebar ul li a i {
+            margin-right: 10px;
+            width: 20px; /* Fixed width for icons */
+        }
+    </style>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        function handlePaymentAndRegistration(amount, orderId, eventId, studentId) {
+            var options = {
+                "key": "rzp_test_0O3BI2eGLmloFd",
+                "amount": amount * 100,
+                "currency": "INR",
+                "name": "Acme Corp",
+                "description": "Event Registration",
+                "image": "https://example.com/your_logo",
+                "order_id": orderId,
+                "handler": function (response) {
+                    document.getElementById('eventId').value = eventId;
+                    document.getElementById('studentId').value = studentId;
+                    document.getElementById('paymentId').value = response.razorpay_payment_id;
+                    document.getElementById('registrationForm').submit();
+                },
+                "prefill": {
+                    "name": "#{studentbean.name}",
+                    "email": "#{studentbean.email}",
+                    "contact": "#{studentbean.contactno}"
+                },
+                "notes": {
+                    "address": "Razorpay Corporate Office"
+                },
+                "theme": {
+                    "color": "#3399cc"
+                }
+            };
+            var rzp1 = new Razorpay(options);
+            rzp1.on('payment.failed', function (response) {
+                alert("Payment failed: " + response.error.description);
+            });
+            rzp1.open();
+        }
+    </script>
+</h:head>
+<h:body>
+    <div class="header">
+        <div class="logo">
+            <h:graphicImage value="/images/logo.jpeg" alt="Logo" />
+        </div>
+        <div class="title">
+            <h1>Student Portal</h1>
+        </div>
+        <div class="user-info">
+            <h3>Welcome, #{studentbean.name} (Student)</h3>
+            <h:graphicImage value="/images/student.jpg" alt="Student Image" styleClass="circular-image" />
+        </div>
+    </div>
+    <div class="container">
+        <div class="sidebar">
+            <ul>
+                <li><a href="studentprofile.jsp"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="studentprofileupdate.jsp"><i class="fas fa-user-edit"></i> Update Profile</a></li>
+                <li><a href="registerevent.jsf"><i class="fas fa-calendar-check"></i> Register To Events</a></li>
+                <li><a href="studentlogout.jsp"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+              
+              
+            </ul>
+        </div>
+        <div class="main-content">
+            <h3 align="center">Register For Events</h3>
+            <div class="center">
+                <ui:repeat value="#{eventbean.event}" var="ev">
+                    <div class="event-box">
+                        <h:graphicImage value="/ImageServlet?id=#{ev.id}" alt="Event Image" styleClass="event-image" />
+                        <div class="event-details">
+                            <h3>#{ev.name}</h3>
+                            <p><strong>Venue:</strong> #{ev.venu}</p>
+                            <p><strong>Start Date:</strong> <h:outputText value="#{ev.startDate}">
+                                <f:convertDateTime pattern="dd-MM-yyyy HH:mm" timeZone="GMT+5:30" />
+                            </h:outputText></p>
+                            <p><strong>End Date:</strong> <h:outputText value="#{ev.endDate}">
+                                <f:convertDateTime pattern="dd-MM-yyyy HH:mm" timeZone="GMT+5:30" />
+                            </h:outputText></p>
+                            <p><strong>Registration Deadline:</strong> <h:outputText value="#{ev.registrationDeadline}">
+                                <f:convertDateTime pattern="dd-MM-yyyy HH:mm" timeZone="GMT+5:30" />
+                            </h:outputText></p>
+                            <p><strong>Description:</strong> #{ev.description}</p>
+                            <p><strong>Payment:</strong> #{ev.payment}</p>
+                            <h:commandButton value="Pay Now" styleClass="pay-button"
+                                onclick="handlePaymentAndRegistration(#{ev.payment}, '#{orderid}', #{ev.id}, #{studentbean.id}); return false;"
+                                aria-label="Pay now for #{ev.name}" />
+                        </div>
+                    </div>
+                </ui:repeat>
+            </div>
+        </div>
+    </div>
+    <h:form id="registrationForm">
+        <h:inputHidden id="eventId" value="#{eventbean.id}" />
+        <h:inputHidden id="studentId" value="#{studentbean.id}" />
+        <h:inputHidden id="paymentId" value="#{eventbean.payment}" />
+    </h:form>
+    <div class="footer">
+        <p>© 2024 Event Management System. All rights reserved.</p>
+    </div>
+</h:body>
+</html>
+
